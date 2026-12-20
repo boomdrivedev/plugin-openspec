@@ -1,0 +1,102 @@
+# plugin-openspec
+
+plugin-openspec is the Boomdrive plugin of OpenSpec, the task system.
+Of the family's tools, only it holds code that parses or interprets
+OpenSpec's files or runs OpenSpec's commands, and each other tool takes
+a change's facts from flume
+(`only-a-task-systems-plugin-interprets-its-files-or-runs-its-commands`).
+It gives each part in a folder named for the tool that reads it, and
+holds no manifest (`a-plugin-gives-each-part-under-a-name-one-tool-owns`):
+`flume/` for flume's change reader and OpenSpec's flows as kinds of its
+own, `sluice/` for OpenSpec's two checks of the gate, and `skills/` for
+OpenSpec's workflow skills and the family skill `change-or-fix`. It is
+designed, not built: each of the three folders is empty.
+
+## The design
+
+plugin-openspec's design is in Boom. Its narrative is
+`how-a-task-systems-plugin-fills-flumes-change-seam`: `boom show
+how-a-task-systems-plugin-fills-flumes-change-seam` gives it with each
+claim that it includes, and `boom page
+how-a-task-systems-plugin-fills-flumes-change-seam` serves it for a
+person to read. Start from
+`a-change-reader-is-a-command-its-plugin-gives`,
+`the-change-seam-reads-a-change-at-a-revision-and-writes-nothing`,
+`each-openspec-flow-is-a-kind-of-plugin-openspecs-own`,
+`the-open-changes-check-is-one-plugins-check-that-sluice-runs`,
+`the-specs-check-is-one-plugins-check-that-sluice-runs` and
+`plugin-openspec-gives-openspecs-skills-and-the-change-or-fix-skill`.
+
+The plugin runs no program of a family tool's own, so it is a
+repository of its own, made from the plugin template
+(`a-plugin-that-runs-its-tools-program-lives-in-the-tools-repository`).
+It ships only its own program, and each repository that takes it pins
+`openspec`, the program its parts run
+(`a-plugin-ships-only-its-own-program-and-a-repository-pins-each-other-tool`).
+This repository pins `openspec` for its own checks in the same way.
+Where this repository and Boom disagree, Boom wins. plugin-openspec's
+own work comes through Flume.
+
+## The family
+
+**The family.** This plugin works with the tools of the Boomdrive
+family: sluice (the merge queue), flume (places and their agents),
+Boomdrive (the runner), timber, weir and boom. Each tool's claims are
+in Boom, `boom query --repository <tool>`. Before designing or fixing a
+behavior here, look at how the related tools do the same thing, in
+their code and their claims: readiness, configuration, credentials,
+retries, what a place is. Where two tools do one thing, reconcile them
+into one design with one owner the others call or cite, and say so in
+the design. Never fix one tool alone when the cause is that the tools
+differ.
+
+## Rules and decisions
+
+plugin-openspec's rules and decisions are claims in Boom, and nowhere
+else. This repository keeps no decision records and no rule pages.
+Before you change a file, read the claims that bind it:
+`boom query --path plugin-openspec:<file>`. `boom query --repository
+plugin-openspec` gives every claim that stands for plugin-openspec, and
+`boom search <words>` finds a claim by its words. Only an accepted
+version binds work.
+
+A design or a commit that relies on a claim names it. One that departs
+from a claim names it and says why. A new rule or decision that guides
+other work in its scope (the whole system, a context or this
+repository) is proposed to Boom as a claim, with `boom propose`, naming
+its provenance
+(`boom-holds-an-invariant-or-a-decision-only-where-it-guides-other-work`).
+A change to a rule or a decision is a new version of the claim that
+covers it, which amends the version that it replaces. The claim stays
+proposed until a person accepts it in Boom.
+
+## Checks
+
+Every tool runs through the shell, one command at a time:
+`devenv shell -- <command>`, and every build, check and test through
+sluice, `sluice exec main -- <command>`, which runs it in devenv's
+environment
+(`every-build-and-test-of-an-agent-counts-in-its-hosts-room`). moon
+runs the checks, tagged by layer (`.moon/workspace.yml`).
+`.config/sluice.toml` requires `#check-static` of main and of each
+bolt, for the projects a candidate affects.
+
+| tag | what | who requires it |
+|---|---|---|
+| `check-static` | the root's format (treefmt, each formatter `treefmt.nix` configures, shellcheck among them), lint (statix over the tree's Nix), commits (each commit since the newest version tag is a Conventional Commit, by convco under `.versionrc`) and licenses (the license of each dependency the tree resolves, of which it resolves none yet) | main and `bolt/*` |
+| `check-fast` | the same four tasks: the tree holds no test yet | no gate |
+
+Run the gate's checks through sluice, so the agents on this host take
+turns under its bound: once your work is committed, `sluice exec main`
+for the gate's checks, and `sluice exec main -- moon run root:<task>`
+for one task. Then submit. The one project is `root`: a folder of the
+plugin becomes a project of its own, listed in `.moon/workspace.yml`
+with its own checks, in the change that gives it code.
+
+## Commits
+
+Stage by pathspec and commit the paths you wrote: `git add <paths>`, then
+`git commit -m "<subject>" -- <paths>`. Never `-a`, never `add .`.
+Conventional Commits subjects, scope the part of the tree touched; the
+commit-msg hook refuses any other, and `root:commits` refuses a commit
+that skipped the hook.

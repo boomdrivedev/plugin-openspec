@@ -1,0 +1,10 @@
+# flume's binding for this repository: its places are plain git
+# worktrees, and its work lands through sluice. It names no change
+# profile: a kind that reads a change names its change reader by the
+# plugin that gives it, and no repository's binding names one
+# (a-kind-names-its-change-reader-by-the-plugin-that-gives-it). It
+# declares no kinds of its own, so a launch here runs flume's own fix,
+# chore and plan.
+[profiles]
+place = "git-worktree"
+merge_queue = "sluice"

@@ -1,0 +1,10 @@
+# Each entry is negated in the root's tree group (moon.yml), so moon
+# hashes nothing git ignores: an entry added here is added there.
+
+.devenv/
+.devenv.flake.nix
+devenv.local.nix
+.pre-commit-config.yaml
+.moon/cache/
+/result
+.DS_Store

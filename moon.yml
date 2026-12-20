@@ -1,0 +1,62 @@
+$schema: 'https://moonrepo.dev/schemas/project.json'
+
+# The workspace as a whole: what spans the tree, each check one task
+# (one-task-per-check).
+
+# The tree's files, which root:format, root:commits and root:licenses
+# read. moon walks the root project's globs on disk, not through git, so
+# each entry of .gitignore is negated here, and an entry added there is
+# added here.
+fileGroups:
+  tree:
+    - '/**/*'
+    - '!/**/.devenv/**'
+    - '!/**/.devenv.flake.nix'
+    - '!/**/devenv.local.nix'
+    - '!/**/.pre-commit-config.yaml'
+    - '!/**/.moon/cache/**'
+    - '!/result'
+    - '!/result/**'
+    - '!/**/.DS_Store'
+
+tasks:
+  # Every formatter treefmt.nix configures, writing nothing it would change
+  # and keeping no cache outside the tree. It reads every tracked file: one
+  # that no formatter claims and no exclude names fails it
+  # (each-tracked-file-has-a-formatter). shellcheck lints the shell
+  # scripts inside it, before shfmt lays them out.
+  format:
+    command: 'treefmt --ci'
+    inputs: ['@group(tree)']
+    tags: [check-fast, check-static]
+    options: {runFromWorkspaceRoot: true}
+  # statix over the tree's Nix, the shell's and the formatters'
+  # configuration, by the statix devenv.nix pins
+  # (tools-at-their-pinned-versions).
+  lint:
+    script: 'statix check devenv.nix && statix check treefmt.nix'
+    inputs: ['/devenv.nix', '/treefmt.nix', '/devenv.lock']
+    tags: [check-fast, check-static]
+    options: {runFromWorkspaceRoot: true}
+  # Each commit since the newest v* tag that HEAD reaches is a
+  # Conventional Commit, as .versionrc says one is, since timber's publish
+  # names each version from them and a session can skip the commit-msg
+  # hook (check-commits.sh). Its inputs are the tree's files, so every
+  # candidate runs it, and its cache is off, since what it reads is the
+  # history.
+  commits:
+    command: 'sh check-commits.sh'
+    inputs: ['@group(tree)']
+    tags: [check-fast, check-static]
+    options: {cache: false, runFromWorkspaceRoot: true}
+  # The license of each dependency that the tree resolves
+  # (a-tools-dependencies-leave-its-license-free): it resolves none yet, so
+  # each package manager's manifest or lockfile fails it, named, until the
+  # change that brings one reads its licenses here (check-licenses.sh). It
+  # reads the name of every file of the tree, so its inputs are the tree's
+  # files.
+  licenses:
+    command: 'sh check-licenses.sh'
+    inputs: ['@group(tree)']
+    tags: [check-fast, check-static]
+    options: {runFromWorkspaceRoot: true}
