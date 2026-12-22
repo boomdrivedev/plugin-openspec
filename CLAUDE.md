@@ -9,8 +9,11 @@ It gives each part in a folder named for the tool that reads it, and
 holds no manifest (`a-plugin-gives-each-part-under-a-name-one-tool-owns`):
 `flume/` for flume's change reader and OpenSpec's flows as kinds of its
 own, `sluice/` for OpenSpec's two checks of the gate, and `skills/` for
-OpenSpec's workflow skills and the family skill `change-or-fix`. It is
-designed, not built: each of the three folders is empty.
+OpenSpec's workflow skills and the family skill `change-or-fix`.
+`skills/` is built. `flume/` and `sluice/` are designed, not built, and
+each is empty. The README's *The skills* says which words of `skills/`
+are OpenSpec's, which are the family's, and how the skills follow the
+pin of `openspec`.
 
 ## The design
 
