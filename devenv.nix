@@ -49,9 +49,12 @@ let
     PROTO_HOME="$(${lib.getExe pkgs.git} rev-parse --path-format=absolute --git-common-dir)/proto"
     export PROTO_HOME
   '';
+  activateTools = ''
+    eval "$(${proto}/bin/proto activate bash --export --no-bin --config-mode upwards 2>/dev/null)"
+  '';
   activate = ''
     ${protoHome}
-    eval "$(${proto}/bin/proto activate bash --export --no-bin --config-mode upwards 2>/dev/null)"
+    ${activateTools}
   '';
 
   # OpenSpec, at the release nix/openspec.nix pins, which the flake's check
@@ -83,11 +86,16 @@ let
     assert pkgs.shellcheck.version == "0.11.0";
     pkgs.shellcheck;
 
-  # treefmt's rustfmt: the pinned toolchain's.
+  # treefmt's rustfmt: the pinned toolchain's. proto's home is PROTO_HOME
+  # where it is set: root:format sets it, since it runs treefmt in a copy of
+  # the tree that is no git repository.
   rustfmt = pkgs.writeShellApplication {
     name = "rustfmt";
     text = ''
-      ${activate}
+      if [ -z "''${PROTO_HOME:-}" ]; then
+        ${protoHome}
+      fi
+      ${activateTools}
       exec rustfmt "$@"
     '';
   };
