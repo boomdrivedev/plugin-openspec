@@ -1,0 +1,29 @@
+{
+  "schema": "sluice/submission@1",
+  "id": 6,
+  "branch": "bolt/plugin-openspec-publishes-each-version",
+  "head": "5508aa519572a3961a537fac481e761eb0328cb2",
+  "from": {
+    "agent": "chore/plugin-openspec-publishes-each-merge-as-a-version",
+    "worktree": "chore/plugin-openspec-publishes-each-merge-as-a-version",
+    "path": "/Users/chuck/.local/share/flume/places/74b951c3e333/chore--plugin-openspec-publishes-each-merge-as-a-version",
+    "host": "deneb"
+  },
+  "submitted": "2026-12-22T15:33:03Z",
+  "after": [],
+  "priority": 0,
+  "attempt": 1,
+  "state": "landed",
+  "tested": {
+    "combination": "e940686a2a15cd78af1dc53c8a8df83b1b6b651b",
+    "on": "67941c3c82d5cee0d72597ffac22249d94eef2c3",
+    "submissions": [
+      6
+    ]
+  },
+  "result": "passed",
+  "landed_as": "f8defe92d6a5d8f8285c757e9fb72b01f414ca98",
+  "drive": "32eaa027-ca86-8bc8-aaa8-f77481c0a7c1",
+  "under_test_ms": 26000,
+  "span": "00-5a8ed98d1b227d135eab50b877b4a34c-b31c8f304b5f311a-01"
+}
