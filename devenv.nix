@@ -42,7 +42,7 @@ let
       '';
     };
 
-  # The application toolchain .prototools pins (moon), on PATH. proto's
+  # The application toolchain .prototools pins (moon and Rust), on PATH. proto's
   # home is this repository's, in the git common dir so every worktree
   # shares it, and only this repository's pins are read.
   protoHome = ''
@@ -91,10 +91,24 @@ let
   convco =
     assert pkgs.convco.version == "0.6.3";
     pkgs.convco;
+  # cargo-deny, which root:licenses runs over the license of each crate that
+  # the plugin's programs resolve (check-licenses.sh; deny.toml).
+  cargoDeny =
+    assert pkgs.cargo-deny.version == "0.20.2";
+    pkgs.cargo-deny;
+
+  # treefmt's rustfmt: the pinned toolchain's.
+  rustfmt = pkgs.writeShellApplication {
+    name = "rustfmt";
+    text = ''
+      ${activate}
+      exec rustfmt "$@"
+    '';
+  };
 in
 {
-  # The system tools are this file's, pinned by devenv.lock; moon is
-  # .prototools', installed by the plugin-openspec:proto:install task on
+  # The system tools are this file's, pinned by devenv.lock; moon and Rust
+  # are .prototools', installed by the plugin-openspec:proto:install task on
   # entering the shell and activated by enterShell. OpenSpec is the release
   # pinned above, never the host's (tools-at-their-pinned-versions).
   packages = [
@@ -105,6 +119,8 @@ in
     statix
     # The root's commits (check-commits.sh) and the commit-msg hook.
     convco
+    # The root's licenses (check-licenses.sh).
+    cargoDeny
   ];
 
   # moon's task archives (.moon/cache/outputs) are a link into the git common
@@ -132,16 +148,24 @@ in
   '';
 
   # The versions .prototools lists, installed on entering the shell, before
-  # enterShell activates them. A task, not part of enterShell: the script
+  # enterShell activates them and before treefmt formats with their rustfmt.
+  # Rust is rustup's first, with the profile and components that
+  # rust-toolchain.toml names: proto makes the toolchain's folder before its
+  # Rust plugin lists the toolchains, and would find an empty one there and
+  # install nothing. A task, not part of enterShell: the script
   # `devenv print-dev-env` prints holds enterShell and none of the tasks, so
   # a check run sourcing it never installs.
   tasks."plugin-openspec:proto:install" = {
     exec = ''
       cd "$(${lib.getExe pkgs.git} rev-parse --show-toplevel)"
+      ${pkgs.rustup}/bin/rustup toolchain install
       ${protoHome}
       ${proto}/bin/proto install --config-mode upwards
     '';
-    before = [ "devenv:enterShell" ];
+    before = [
+      "devenv:enterShell"
+      "devenv:treefmt:run"
+    ];
   };
 
   treefmt.enable = true;
@@ -150,6 +174,7 @@ in
     # The tree is found from where treefmt runs, by this file, rather than
     # devenv's evaluated root written into the wrapper.
     projectRootFile = "devenv.nix";
+    programs.rustfmt.package = rustfmt;
   };
 
   # The floor under every commit, installed into the common hooks directory

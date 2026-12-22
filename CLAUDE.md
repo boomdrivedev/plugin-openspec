@@ -9,11 +9,13 @@ It gives each part in a folder named for the tool that reads it, and
 holds no manifest (`a-plugin-gives-each-part-under-a-name-one-tool-owns`):
 `flume/` for flume's change reader and OpenSpec's flows as kinds of its
 own, `sluice/` for OpenSpec's two checks of the gate, and `skills/` for
-OpenSpec's workflow skills and the family skill `change-or-fix`.
-`skills/` is built. `flume/` and `sluice/` are designed, not built, and
-each is empty. The README's *The skills* says which words of `skills/`
-are OpenSpec's, which are the family's, and how the skills follow the
-pin of `openspec`.
+OpenSpec's workflow skills and the family skill `change-or-fix`. A
+program that a part runs is a crate at the root, named for its command.
+Two parts are built. flume's change reader is `flume/change-reader.toml`,
+which declares it, and `read-change/`, its program. The skills are
+`skills/`: the README's *The skills* says which of their words are
+OpenSpec's, which are the family's, and how the skills follow the pin of
+`openspec`. OpenSpec's flows and `sluice/` are designed, not built.
 
 ## The design
 
@@ -86,15 +88,18 @@ bolt, for the projects a candidate affects.
 
 | tag | what | who requires it |
 |---|---|---|
-| `check-static` | the root's format (treefmt, each formatter `treefmt.nix` configures, shellcheck among them), lint (statix over the tree's Nix), commits (each commit since the newest version tag is a Conventional Commit, by convco under `.versionrc`) and licenses (the license of each dependency the tree resolves, of which it resolves none yet) | main and `bolt/*` |
-| `check-fast` | the same four tasks: the tree holds no test yet | no gate |
+| `check-static` | the root's format (treefmt, each formatter `treefmt.nix` configures, shellcheck among them), lint (statix over the tree's Nix), commits (each commit since the newest version tag is a Conventional Commit, by convco under `.versionrc`) and licenses (the license of each dependency the tree resolves, each crate's by cargo-deny under `deny.toml`), and each program's format, lint and typecheck | main and `bolt/*` |
+| `check-fast` | the same tasks, and each program's tests that start no process | no gate |
+| `check-e2e` | each program run as its part declares it, with the pinned `openspec` | no gate |
 
 Run the gate's checks through sluice, so the agents on this host take
 turns under its bound: once your work is committed, `sluice exec main`
-for the gate's checks, and `sluice exec main -- moon run root:<task>`
-for one task. Then submit. The one project is `root`: a folder of the
-plugin becomes a project of its own, listed in `.moon/workspace.yml`
-with its own checks, in the change that gives it code.
+for the gate's checks, and `sluice exec main -- moon run <project>:<task>`
+for one task. Then submit. The projects are `root` and one for each
+program, `read-change`: a new program is listed in
+`.moon/workspace.yml` with its own checks, in the change that gives it.
+A change to `read-change` or to `flume/change-reader.toml` also runs
+`read-change:end-to-end`, which no gate runs.
 
 ## Commits
 

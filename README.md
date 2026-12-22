@@ -13,9 +13,28 @@ skill `change-or-fix` (`skills/`). Boom's narrative
 `how-a-task-systems-plugin-fills-flumes-change-seam` explains the
 design, with the claims that it includes.
 
-**Status:** the skills are built. flume's part and sluice's part are
-designed, not built: `flume/` and `sluice/` are empty, and their code
-follows the plugin's claims in Boom.
+**Status:** flume's change reader and the skills are built. OpenSpec's
+flows as flume's kinds and sluice's part are designed, not built, and
+their code follows the plugin's claims in Boom.
+
+## The change reader
+
+`flume/change-reader.toml` declares what flume's change reader reads of a
+revision and the command flume runs there, the plugin's program
+`read-change` (`read-change/`). It prints one change's facts as JSON,
+and writes nothing:
+
+```console
+$ read-change parser
+{"exists":true,"planned":true,"archived":false,"groups":[{"number":"1","title":"Parser"}],"tasks":[{"text":"1.1 the grammar","complete":true,"group":0}]}
+```
+
+A standing change's `planned` and tasks are the answers of the `openspec`
+on `PATH`, the one the repository pins. An archived change's tasks come
+from the file that a schema in `openspec/schemas/` tracks them in, else
+from `tasks.md`. Where the change cannot be read, as when an OpenSpec
+store keeps it outside the revision, `read-change` says why on standard
+error and exits with a status other than 0.
 
 ## The skills
 
@@ -57,4 +76,5 @@ back before you commit.
 ```sh
 sluice exec main                            # the gate's checks, check-static
 sluice exec main -- moon run root:format    # one task
+sluice exec main -- moon run read-change:end-to-end  # the program, with openspec
 ```

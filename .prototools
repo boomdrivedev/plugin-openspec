@@ -1,4 +1,7 @@
 # The application tools, installed by proto and activated by the devenv
-# shell: moon itself. The system tools, proto, OpenSpec and the checks'
-# linters among them, are devenv.nix's.
+# shell: moon itself, and the Rust that builds and checks the plugin's
+# program, which .moon/toolchains.yml reads from here and
+# rust-toolchain.toml names too. The system tools, proto, OpenSpec and the
+# checks' linters among them, are devenv.nix's.
 moon = "2.6.1"
+rust = "1.99.1"
