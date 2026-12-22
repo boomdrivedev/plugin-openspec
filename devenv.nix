@@ -59,7 +59,8 @@ let
   # built as nixpkgs builds its older one. The plugin ships no openspec;
   # each repository that takes the plugin pins its own
   # (a-plugin-ships-only-its-own-program-and-a-repository-pins-each-other-tool).
-  # Bump the version, then each hash from the mismatch the build reports.
+  # Bump the version, then each hash from the mismatch the build reports,
+  # then write skills/openspec-*/ afresh, as the README's The skills says.
   openspecVersion = "1.14.3";
   openspec = pkgs.openspec.overrideAttrs (
     finalAttrs: _: {

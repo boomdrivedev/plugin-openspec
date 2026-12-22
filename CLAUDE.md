@@ -11,9 +11,11 @@ holds no manifest (`a-plugin-gives-each-part-under-a-name-one-tool-owns`):
 own, `sluice/` for OpenSpec's two checks of the gate, and `skills/` for
 OpenSpec's workflow skills and the family skill `change-or-fix`. A
 program that a part runs is a crate at the root, named for its command.
-flume's change reader is built: `flume/change-reader.toml` declares it,
-and `read-change/` is its program. Every other part is designed, not
-built.
+Two parts are built. flume's change reader is `flume/change-reader.toml`,
+which declares it, and `read-change/`, its program. The skills are
+`skills/`: the README's *The skills* says which of their words are
+OpenSpec's, which are the family's, and how the skills follow the pin of
+`openspec`. OpenSpec's flows and `sluice/` are designed, not built.
 
 ## The design
 
