@@ -1,0 +1,33 @@
+# A repository takes plugin-openspec from its git tag, so a version packs no
+# output. Its paths are every file that the flake, the programs, the skills and
+# flume's part are built from
+# (a-components-paths-hold-every-file-its-release-is-built-from): a new
+# program's folder is added here in the change that gives it.
+[[component]]
+name = "plugin-openspec"
+outputs = []
+paths = [
+  ".prototools",
+  "Cargo.lock",
+  "Cargo.toml",
+  "check-openspec/**",
+  "flake.lock",
+  "flake.nix",
+  "flume/**",
+  "nix/**",
+  "read-change/**",
+  "rust-toolchain.toml",
+  "skills/**",
+]
+prefix = "v"
+
+# While the major version is 0, a breaking change bumps the minor version.
+[version]
+breaking_always_bump_major = false
+
+[signers.main]
+workflow = "https://github.com/boomdrivedev/plugin-openspec/.github/workflows/timber.yml@refs/heads/main"
+kinds = ["provenance", "promotion"]
+
+[acceptance]
+require = [{ kind = "provenance", signers = ["main"] }]

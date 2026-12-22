@@ -94,7 +94,7 @@ affects.
 
 | tag | what | who requires it |
 |---|---|---|
-| `check-static` | the root's format (treefmt, each formatter `treefmt.nix` configures, shellcheck among them), lint (statix over the tree's Nix), commits (each commit since the newest version tag is a Conventional Commit, by convco under `.versionrc`) and licenses (the license of each dependency the tree resolves, each crate's by cargo-deny under `deny.toml`), and each program's format, lint and typecheck | main and `bolt/*` |
+| `check-static` | the root's format (treefmt, each formatter `treefmt.nix` configures, shellcheck among them), lint (statix over the tree's Nix), commits (each commit since the newest version tag is a Conventional Commit, by git-cliff under `cliff.toml`) and licenses (the license of each dependency the tree resolves, each crate's by cargo-deny under `deny.toml`), and each program's format, lint and typecheck | main and `bolt/*` |
 | `check-fast` | the same tasks, and each program's tests that start no process | no gate |
 | `check-e2e` | each program run as its part declares it, with the pinned `openspec`: `check-openspec:test` holds `check-openspec`'s cases | main and `bolt/*`, `check-openspec:test` alone |
 | none | `nix:build`: the flake's package, run once inside a Nix build | main and `bolt/*` |
@@ -113,6 +113,14 @@ A change to `read-change` or to `flume/change-reader.toml` also runs
 
 Stage by pathspec and commit the paths you wrote: `git add <paths>`, then
 `git commit -m "<subject>" -- <paths>`. Never `-a`, never `add .`.
-Conventional Commits subjects, scope the part of the tree touched; the
-commit-msg hook refuses any other, and `root:commits` refuses a commit
-that skipped the hook.
+Conventional Commits subjects, scope the part of the tree touched:
+`root:commits` refuses any other in the gate.
+
+## Versions
+
+timber publishes each landing on main that changes a path of
+`.config/timber.toml` as a version, and tags it
+(`.github/workflows/timber.yml`, `cliff.toml`). A new program, or a new
+file that the flake, a program, the skills or flume's part is built from,
+is added to those paths in the change that gives it
+(`a-components-paths-hold-every-file-its-release-is-built-from`).

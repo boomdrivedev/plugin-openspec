@@ -40,13 +40,12 @@ tasks:
     tags: [check-fast, check-static]
     options: {runFromWorkspaceRoot: true}
   # Each commit since the newest v* tag that HEAD reaches is a
-  # Conventional Commit, as .versionrc says one is, since timber's publish
-  # names each version from them and a session can skip the commit-msg
-  # hook (check-commits.sh). Its inputs are the tree's files, so every
-  # candidate runs it, and its cache is off, since what it reads is the
-  # history.
+  # Conventional Commit, under cliff.toml's require_conventional, since
+  # timber's publish names each version from them. Its inputs are the
+  # tree's files, so every candidate runs it, and its cache is off, since
+  # what it reads is the history.
   commits:
-    command: 'sh check-commits.sh'
+    command: "git-cliff --offline --unreleased --use-branch-tags --tag-pattern '^v[0-9]' --output /dev/null"
     inputs: ['@group(tree)']
     tags: [check-fast, check-static]
     options: {cache: false, runFromWorkspaceRoot: true}
