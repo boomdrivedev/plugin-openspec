@@ -1,0 +1,29 @@
+{
+  "schema": "sluice/submission@1",
+  "id": 8,
+  "branch": "bolt/plugin-openspecs-format-check-changes-no-file",
+  "head": "1c5cbf7c18955e5f1a5fcbccdf3ce6968e554dc7",
+  "from": {
+    "agent": "chore/plugin-openspec-checks-its-format-in-a-copy",
+    "worktree": "chore/plugin-openspec-checks-its-format-in-a-copy",
+    "path": "/Users/chuck/.local/share/flume/places/74b951c3e333/chore--plugin-openspec-checks-its-format-in-a-copy",
+    "host": "deneb"
+  },
+  "submitted": "2026-12-22T17:33:09Z",
+  "after": [],
+  "priority": 0,
+  "attempt": 1,
+  "state": "landed",
+  "tested": {
+    "combination": "88aa3c4173af59a852f0d20aa457f20bfbb8437a",
+    "on": "08811af81e77344b3cdb048d20b87f88883f6a35",
+    "submissions": [
+      8
+    ]
+  },
+  "result": "passed",
+  "landed_as": "d2132f666636792e35025a98b1c8e60d316cba49",
+  "drive": "32eaa027-ca86-8bc8-aaa8-f77481c0a7c1",
+  "under_test_ms": 258000,
+  "span": "00-e1bc0022581c5fc8b67f914bc3fd26a9-79fc28e973a570b8-01"
+}
