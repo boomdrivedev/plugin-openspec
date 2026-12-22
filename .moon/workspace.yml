@@ -1,18 +1,22 @@
 # moon runs plugin-openspec's checks. The root project holds what spans
-# the tree, and each program of the plugin is a project of its own, listed
-# here with its own checks in the change that gives it
+# the tree, and each program of the plugin, and the flake (nix/), is a
+# project of its own, listed here with its own checks in the change that
+# gives it
 # (each-part-is-a-moon-project). A branch's policy requires checks by tag
 # (.config/sluice.toml):
 #   check-static  each project's format, lint and typecheck tasks, the
 #                 root's commits and licenses among them, which run no
 #                 test: the one tag that every branch of every boomdrive
 #                 kit requires (the user, 2026-12-03)
+# Each gate also requires two tasks by name: check-openspec:test, the
+# program's cases, and nix:build, which runs the program inside a Nix
+# build.
 # Each check is tagged with its layer too, which agents and people run by
 # hand and no gate requires:
 #   check-fast    format, lint and each project's tests; the root's
 #                 format, lint, commits and licenses
 #   check-e2e     each program's end-to-end tests, which run it with the
-#                 openspec that devenv.nix pins
+#                 openspec that nix/openspec.nix pins
 # No task reads a Markdown file for its words (no-task-reads-markdown).
 # A task whose inputs are identical to a run that passed on this host, in
 # any worktree, replays from .moon/cache/outputs (a link into the git common
@@ -22,6 +26,8 @@ $schema: 'https://moonrepo.dev/schemas/workspace.json'
 projects:
   root: '.'
   read-change: 'read-change'
+  check-openspec: 'check-openspec'
+  nix: 'nix'
 
 # --affected compares against the merge-base with main.
 vcs:

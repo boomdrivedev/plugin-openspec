@@ -54,31 +54,9 @@ let
     eval "$(${proto}/bin/proto activate bash --export --no-bin --config-mode upwards 2>/dev/null)"
   '';
 
-  # OpenSpec, the program the plugin's parts run, which this repository's
-  # own checks of them run: the release rollway and the family's kits pin,
-  # built as nixpkgs builds its older one. The plugin ships no openspec;
-  # each repository that takes the plugin pins its own
-  # (a-plugin-ships-only-its-own-program-and-a-repository-pins-each-other-tool).
-  # Bump the version, then each hash from the mismatch the build reports,
-  # then write skills/openspec-*/ afresh, as the README's The skills says.
-  openspecVersion = "1.14.3";
-  openspec = pkgs.openspec.overrideAttrs (
-    finalAttrs: _: {
-      version = openspecVersion;
-      src = pkgs.fetchFromGitHub {
-        owner = "Fission-AI";
-        repo = "OpenSpec";
-        tag = "v${finalAttrs.version}";
-        hash = "sha256-tdTX0nkDe/aNZgLckh6/B6BtoSb40w0Y5qzg+d1LjHU=";
-      };
-      pnpmDeps = pkgs.fetchPnpmDeps {
-        inherit (finalAttrs) pname version src;
-        pnpm = pkgs.pnpm_10;
-        fetcherVersion = 3;
-        hash = "sha256-fKm4sBdTDeQfIiE0k301jtRbiuJrBE7YIEBu8RZxuXI=";
-      };
-    }
-  );
+  # OpenSpec, at the release nix/openspec.nix pins, which the flake's check
+  # runs too.
+  openspec = import ./nix/openspec.nix { inherit pkgs; };
 
   # The linter root:lint runs over the tree's Nix, and the checker
   # root:commits and the commit-msg hook run: nixpkgs' builds, pinned by
@@ -96,6 +74,14 @@ let
   cargoDeny =
     assert pkgs.cargo-deny.version == "0.20.2";
     pkgs.cargo-deny;
+  # The shell scripts' formatter and linter, which check-openspec:format and
+  # check-openspec:lint run.
+  shfmt =
+    assert pkgs.shfmt.version == "3.14.1";
+    pkgs.shfmt;
+  shellcheck =
+    assert pkgs.shellcheck.version == "0.11.0";
+    pkgs.shellcheck;
 
   # treefmt's rustfmt: the pinned toolchain's.
   rustfmt = pkgs.writeShellApplication {
@@ -110,7 +96,7 @@ in
   # The system tools are this file's, pinned by devenv.lock; moon and Rust
   # are .prototools', installed by the plugin-openspec:proto:install task on
   # entering the shell and activated by enterShell. OpenSpec is the release
-  # pinned above, never the host's (tools-at-their-pinned-versions).
+  # nix/openspec.nix pins, never the host's (tools-at-their-pinned-versions).
   packages = [
     pkgs.git
     proto
@@ -121,6 +107,9 @@ in
     convco
     # The root's licenses (check-licenses.sh).
     cargoDeny
+    # check-openspec's format and lint (check-openspec/moon.yml).
+    shfmt
+    shellcheck
   ];
 
   # moon's task archives (.moon/cache/outputs) are a link into the git common

@@ -2,7 +2,13 @@
 # plugin-openspec's devenv shell, main on GitHub as the sluice app lands
 # it. Every branch requires the tasks tagged check-static, the root's
 # format, lint, commits and licenses and each program's format, lint and
-# typecheck, for the projects a candidate affects. No slow tier runs in any gate of a boomdrive kit: the user,
+# typecheck, for the projects a candidate affects. Every branch also
+# requires two tasks by name, each a few seconds: check-openspec:test, the
+# cases of the program that each repository's gate runs, which no other
+# repository keeps
+# (the-open-changes-check-is-one-plugins-check-that-sluice-runs), and
+# nix:build, which builds that program and runs it once inside a Nix build.
+# No slow tier runs in any gate of a boomdrive kit: the user,
 # 2026-12-03, through afterthought-design and boomdrive-design: "We
 # still want Crew, Flume, and Sluice running but we do not want the slow
 # tests running anywhere." Every merge into a bolt is gated on main's
@@ -27,7 +33,7 @@ ssh = "deneb ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHGx/Ip3yodP/Rg3DdMAjJXoYuBmMxT
 
 # A bolt is gated as main is, and trusts the replays main trusts.
 [branches."bolt/*"]
-required = ["#check-static"]
+required = ["#check-static", "check-openspec:test", "nix:build"]
 trust = ["sessions"]
 parallel = 2
 batch = false
@@ -38,7 +44,7 @@ remote = "origin"
 # A replay counts on main only when a run deneb signed recorded a pass
 # for its key: the cache also holds what open shells ran.
 [branches.main]
-required = ["#check-static"]
+required = ["#check-static", "check-openspec:test", "nix:build"]
 trust = ["sessions"]
 parallel = 2
 batch = false

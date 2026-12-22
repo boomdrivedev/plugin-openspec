@@ -1,0 +1,38 @@
+$schema: 'https://moonrepo.dev/schemas/project.json'
+
+# check-openspec, the program that checks a repository's specs and its open
+# changes. Its package is the flake's (nix/).
+language: 'bash'
+
+fileGroups:
+  # The scripts, and the linters and the openspec that the shell pins.
+  scripts:
+    - '**/*.sh'
+    - '/devenv.nix'
+    - '/devenv.lock'
+
+tasks:
+  format:
+    command: 'shfmt -d -i 2 check-openspec'
+    inputs: ['@group(scripts)']
+    tags: [check-fast, check-static]
+    options: {runFromWorkspaceRoot: true}
+  lint:
+    command: 'shellcheck check-openspec/check-openspec.sh check-openspec/tests/cases.sh'
+    inputs: ['@group(scripts)']
+    tags: [check-fast, check-static]
+    options: {runFromWorkspaceRoot: true}
+  # One run for each script, since `sh -n` reads only its first file.
+  typecheck:
+    script: 'sh -n check-openspec/check-openspec.sh && sh -n check-openspec/tests/cases.sh'
+    inputs: ['@group(scripts)']
+    tags: [check-fast, check-static]
+    options: {runFromWorkspaceRoot: true}
+  # Each case runs the program with the openspec that nix/openspec.nix
+  # pins, so its layer is end-to-end. The gate requires it by name: no
+  # repository that takes the program keeps a copy of its cases.
+  test:
+    script: 'sh check-openspec/tests/cases.sh'
+    inputs: ['@group(scripts)', '/nix/openspec.nix']
+    tags: [check-e2e]
+    options: {runFromWorkspaceRoot: true}
