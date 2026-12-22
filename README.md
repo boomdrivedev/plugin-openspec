@@ -80,6 +80,52 @@ checks.${system}.openspec = pkgs.runCommand "openspec" {
 } "check-openspec ${./.} | tee $out";
 ```
 
+## Versions
+
+Each landing on main that changes the flake, a program, the skills or
+flume's part is a version, which timber publishes with a tag, `v` and the
+version's number. A landing with a feature, a fix or a breaking change is
+tagged `v<major>.<minor>.<patch>`, and any other `v<major>.<minor>.<patch>-pre.<count>`.
+A change to anything else, such as this README, makes no version. This
+lists the tags:
+
+```sh
+git ls-remote --tags https://github.com/boomdrivedev/plugin-openspec
+```
+
+A repository names a version by its tag, in the input that it takes the
+flake by. With devenv:
+
+```yaml
+# devenv.yaml
+inputs:
+  plugin-openspec:
+    url: github:boomdrivedev/plugin-openspec/v<version>
+```
+
+```nix
+# devenv.nix
+{ inputs, pkgs, ... }:
+{
+  packages = [
+    inputs.plugin-openspec.packages.${pkgs.stdenv.hostPlatform.system}.check-openspec
+  ];
+}
+```
+
+With a flake of its own:
+
+```nix
+inputs.plugin-openspec.url = "github:boomdrivedev/plugin-openspec/v<version>";
+```
+
+The repository moves to another version by changing the tag and updating
+its lock file. To build one version's program alone:
+
+```sh
+nix build github:boomdrivedev/plugin-openspec/v<version>#check-openspec
+```
+
 ## The skills
 
 Each folder of `skills/` is one skill in the open Agent Skills format,
