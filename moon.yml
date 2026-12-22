@@ -21,13 +21,25 @@ fileGroups:
     - '!/**/.DS_Store'
 
 tasks:
-  # Every formatter treefmt.nix configures, writing nothing it would change
-  # and keeping no cache outside the tree. It reads every tracked file: one
-  # that no formatter claims and no exclude names fails it
-  # (each-tracked-file-has-a-formatter). shellcheck lints the shell
-  # scripts inside it, before shfmt lays them out.
+  # Every formatter treefmt.nix configures. treefmt --ci writes each file
+  # that it would format, so it runs in a copy of the tracked files, as they
+  # are on the disk, and the task writes no file of the checkout
+  # (a-check-leaves-each-tracked-file-as-it-found-it). The diff is against a
+  # second copy, so it holds no uncommitted change of the checkout. The copy
+  # is no git repository, so the task names proto's home for the rustfmt of
+  # devenv.nix. A tracked file that no formatter claims and no exclude names
+  # fails the task (each-tracked-file-has-a-formatter). shellcheck lints the
+  # shell scripts inside it, before shfmt lays them out.
   format:
-    command: 'treefmt --ci'
+    script: |
+      PROTO_HOME="$(git rev-parse --path-format=absolute --git-common-dir)/proto" || exit 1
+      export PROTO_HOME
+      copy=$(mktemp -d) || exit 1
+      trap 'rm -rf "$copy"' EXIT
+      mkdir "$copy/a" "$copy/b" || exit 1
+      git ls-files -z | tar --null -T - -cf - | tar -xf - -C "$copy/a" || exit 1
+      cp -RP "$copy/a/." "$copy/b" || exit 1
+      (cd "$copy/b" && treefmt --ci) || { cd "$copy" && git --no-pager diff --no-index --no-prefix a b; exit 1; }
     inputs: ['@group(tree)']
     tags: [check-fast, check-static]
     options: {runFromWorkspaceRoot: true}
