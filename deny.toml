@@ -1,0 +1,20 @@
+# cargo-deny's settings for the license of each crate that the plugin's
+# programs resolve, which root:licenses checks
+# (a-tools-dependencies-leave-its-license-free;
+# the-gates-use-cargo-deny-ast-grep-and-gitleaks). A crate passes when its
+# license, or one side of an OR in it, is on the list below; a crate with
+# no license, or with only a license that is not on the list, fails the
+# check. The list is the family's, less each license that no crate here
+# has: one is added in the change that brings its crate.
+
+# Every target and every feature, so a crate that only one platform, one
+# feature or a test takes is read too.
+[graph]
+all-features = true
+
+[licenses]
+version = 2
+allow = ["Apache-2.0", "MIT", "Unicode-3.0"]
+# A license read from a file, where a crate names none, counts only when
+# the reader is sure of it.
+confidence-threshold = 0.93

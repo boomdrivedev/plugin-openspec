@@ -1,8 +1,8 @@
 # sluice gates every merge onto main: the checks moon tags, in
 # plugin-openspec's devenv shell, main on GitHub as the sluice app lands
 # it. Every branch requires the tasks tagged check-static, the root's
-# format, lint, commits and licenses, for the projects a candidate
-# affects. No slow tier runs in any gate of a boomdrive kit: the user,
+# format, lint, commits and licenses and each program's format, lint and
+# typecheck, for the projects a candidate affects. No slow tier runs in any gate of a boomdrive kit: the user,
 # 2026-12-03, through afterthought-design and boomdrive-design: "We
 # still want Crew, Flume, and Sluice running but we do not want the slow
 # tests running anywhere." Every merge into a bolt is gated on main's

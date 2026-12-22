@@ -1,0 +1,32 @@
+# How flume reads an OpenSpec change
+# (a-change-reader-is-a-command-its-plugin-gives). flume runs `command` in
+# a scratch folder that holds what `reads` and `stands` name of one
+# revision, so a file that OpenSpec or read-change reads and this leaves
+# out gives a wrong answer. {name} is the place's name, which is the
+# change's.
+folder = "openspec/changes/{name}"
+reads = [
+  # The schema a change takes when it names none, and the store that keeps
+  # a repository's changes elsewhere.
+  "openspec/config.yaml",
+  "openspec/config.yml",
+  "openspec/schemas/**",
+  # The marks of a store, which make the folder that holds one no planning
+  # of this repository's.
+  "openspec/specs/.openspec-store/store.yaml",
+  "openspec/changes/.openspec-store/store.yaml",
+  "openspec/changes/{name}/**",
+  "openspec/changes/archive/*-{name}/**",
+  # A change whose own name starts with a date is archived under that name.
+  "openspec/changes/archive/{name}/**",
+]
+# Either folder makes the repository keep its own changes, whatever store
+# its configuration names.
+stands = ["openspec/specs", "openspec/changes"]
+programs = ["openspec"]
+# The user's own schemas.
+outside = ["~/.local/share/openspec/schemas"]
+command = ["read-change", "{name}"]
+# Past exists, planned and tasks. OpenSpec orders tasks only by the file,
+# so no group is ever blocked.
+gives = ["archived"]

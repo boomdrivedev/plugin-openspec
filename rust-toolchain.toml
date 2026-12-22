@@ -1,0 +1,6 @@
+# The Rust that rustup runs anywhere in this tree: the version .prototools
+# pins, with the tools the gate runs.
+[toolchain]
+channel = "1.99.1"
+components = ["clippy", "rustfmt"]
+profile = "minimal"
