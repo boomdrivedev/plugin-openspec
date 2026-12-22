@@ -1,0 +1,34 @@
+{
+  "schema": "sluice/submission@1",
+  "id": 2,
+  "branch": "bolt/plugin-openspec-gives-openspecs-reader-checks-and-skills",
+  "head": "7895a70a1ac9e4d515df749a8f1141022a0bc002",
+  "from": {
+    "agent": "chore/plugin-openspec-reads-a-change",
+    "worktree": "chore/plugin-openspec-reads-a-change",
+    "path": "/Users/chuck/.local/share/flume/places/74b951c3e333/chore--plugin-openspec-reads-a-change",
+    "host": "deneb"
+  },
+  "submitted": "2026-12-22T04:47:43Z",
+  "after": [],
+  "priority": 0,
+  "attempt": 1,
+  "state": "withdrawn",
+  "conflict": {
+    "paths": [
+      "CLAUDE.md",
+      "README.md"
+    ],
+    "with": []
+  },
+  "withdrawn": {
+    "by": "resubmission",
+    "at": "2026-12-22T06:53:33Z"
+  },
+  "drive": "32eaa027-ca86-8bc8-aaa8-f77481c0a7c1",
+  "span": "00-aa96817bff82ad30c15ee74e74afdc97-b63383aea85d9036-01",
+  "sent_back": {
+    "name": "conflicting",
+    "at": "2026-12-22T04:47:46Z"
+  }
+}

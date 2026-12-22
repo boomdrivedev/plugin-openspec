@@ -1,0 +1,29 @@
+{
+  "schema": "sluice/submission@1",
+  "id": 3,
+  "branch": "bolt/plugin-openspec-gives-openspecs-reader-checks-and-skills",
+  "head": "c16eee1bc4753076d4358f9b939d43b59db690cd",
+  "from": {
+    "agent": "chore/plugin-openspec-reads-a-change",
+    "worktree": "chore/plugin-openspec-reads-a-change",
+    "path": "/Users/chuck/.local/share/flume/places/74b951c3e333/chore--plugin-openspec-reads-a-change",
+    "host": "deneb"
+  },
+  "submitted": "2026-12-22T06:53:33Z",
+  "after": [],
+  "priority": 0,
+  "attempt": 2,
+  "state": "landed",
+  "tested": {
+    "combination": "3c9a18dcc2c3a92a483b8310ec89f6658b11bb9c",
+    "on": "87e97b61364026743ffdb6d510a85f21a1b954c4",
+    "submissions": [
+      3
+    ]
+  },
+  "result": "passed",
+  "landed_as": "54053cc873921f3210ea6a04603148401dda4a35",
+  "drive": "32eaa027-ca86-8bc8-aaa8-f77481c0a7c1",
+  "under_test_ms": 361000,
+  "span": "00-d5be9f54b53840dacac797e0668ecb6d-2cf74b319c1abbd0-01"
+}
