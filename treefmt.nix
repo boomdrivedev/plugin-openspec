@@ -45,8 +45,6 @@ _: {
       # The TOML of .config/, and .prototools, TOML under a name with no
       # extension.
       taplo.includes = [ ".prototools" ];
-      # moon's YAML, and .versionrc, YAML under a name with no extension.
-      yamlfmt.includes = [ ".versionrc" ];
     };
   };
 
