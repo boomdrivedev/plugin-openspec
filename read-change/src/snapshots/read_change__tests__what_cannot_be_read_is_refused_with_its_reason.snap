@@ -1,0 +1,27 @@
+---
+source: read-change/src/tests.rs
+expression: answers
+---
+# a name that leaves the folder
+could not read: '../parser' cannot name an OpenSpec change
+
+# the archive's own name
+could not read: 'archive' is OpenSpec's folder of archived changes, not a change
+
+# a store that the configuration names
+could not read: the OpenSpec store 'team-plans' keeps this repository's changes, outside the revision
+
+# a store at the changes' folder
+could not read: the OpenSpec store 'changes' keeps this repository's changes, outside the revision
+
+# a store at the specs' folder
+could not read: the OpenSpec store 'specs' keeps this repository's changes, outside the revision
+
+# a store's mark that names none
+could not read: <tree>/openspec/changes/.openspec-store/store.yaml names no store
+
+# a store that is no id
+could not read: the store that <tree>/openspec/config.yaml names is not a store's id
+
+# a configuration that is not YAML
+could not read: <tree>/openspec/config.yaml is not YAML: found unexpected end of stream at line 2 column 1, while scanning a quoted scalar at line 1 column 8

@@ -16,9 +16,10 @@ _: {
       "*.lock"
       # Lists in gitignore syntax.
       ".gitignore"
-      # Empty markers that keep the plugin's empty folders in the tree.
-      "**/.gitkeep"
-      # Caches.
+      # A test's answers, kept byte for byte as insta writes them.
+      "*.snap"
+      # Build outputs and caches.
+      "target/**"
       ".devenv/**"
       ".moon/cache/**"
     ];
@@ -52,6 +53,11 @@ _: {
   programs = {
     deadnix.enable = true;
     nixfmt.enable = true;
+    # Rust, by the pinned toolchain's rustfmt (devenv.nix).
+    rustfmt = {
+      enable = true;
+      edition = "2021";
+    };
     shellcheck.enable = true;
     shfmt = {
       enable = true;

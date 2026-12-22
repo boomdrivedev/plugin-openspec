@@ -42,7 +42,7 @@ let
       '';
     };
 
-  # The application toolchain .prototools pins (moon), on PATH. proto's
+  # The application toolchain .prototools pins (moon and Rust), on PATH. proto's
   # home is this repository's, in the git common dir so every worktree
   # shares it, and only this repository's pins are read.
   protoHome = ''
@@ -54,30 +54,9 @@ let
     eval "$(${proto}/bin/proto activate bash --export --no-bin --config-mode upwards 2>/dev/null)"
   '';
 
-  # OpenSpec, the program the plugin's parts run, which this repository's
-  # own checks of them run: the release rollway and the family's kits pin,
-  # built as nixpkgs builds its older one. The plugin ships no openspec;
-  # each repository that takes the plugin pins its own
-  # (a-plugin-ships-only-its-own-program-and-a-repository-pins-each-other-tool).
-  # Bump the version, then each hash from the mismatch the build reports.
-  openspecVersion = "1.14.3";
-  openspec = pkgs.openspec.overrideAttrs (
-    finalAttrs: _: {
-      version = openspecVersion;
-      src = pkgs.fetchFromGitHub {
-        owner = "Fission-AI";
-        repo = "OpenSpec";
-        tag = "v${finalAttrs.version}";
-        hash = "sha256-tdTX0nkDe/aNZgLckh6/B6BtoSb40w0Y5qzg+d1LjHU=";
-      };
-      pnpmDeps = pkgs.fetchPnpmDeps {
-        inherit (finalAttrs) pname version src;
-        pnpm = pkgs.pnpm_10;
-        fetcherVersion = 3;
-        hash = "sha256-fKm4sBdTDeQfIiE0k301jtRbiuJrBE7YIEBu8RZxuXI=";
-      };
-    }
-  );
+  # OpenSpec, at the release nix/openspec.nix pins, which the flake's check
+  # runs too.
+  openspec = import ./nix/openspec.nix { inherit pkgs; };
 
   # The linter root:lint runs over the tree's Nix, and the checker
   # root:commits and the commit-msg hook run: nixpkgs' builds, pinned by
@@ -90,12 +69,34 @@ let
   convco =
     assert pkgs.convco.version == "0.6.3";
     pkgs.convco;
+  # cargo-deny, which root:licenses runs over the license of each crate that
+  # the plugin's programs resolve (check-licenses.sh; deny.toml).
+  cargoDeny =
+    assert pkgs.cargo-deny.version == "0.20.2";
+    pkgs.cargo-deny;
+  # The shell scripts' formatter and linter, which check-openspec:format and
+  # check-openspec:lint run.
+  shfmt =
+    assert pkgs.shfmt.version == "3.14.1";
+    pkgs.shfmt;
+  shellcheck =
+    assert pkgs.shellcheck.version == "0.11.0";
+    pkgs.shellcheck;
+
+  # treefmt's rustfmt: the pinned toolchain's.
+  rustfmt = pkgs.writeShellApplication {
+    name = "rustfmt";
+    text = ''
+      ${activate}
+      exec rustfmt "$@"
+    '';
+  };
 in
 {
-  # The system tools are this file's, pinned by devenv.lock; moon is
-  # .prototools', installed by the plugin-openspec:proto:install task on
+  # The system tools are this file's, pinned by devenv.lock; moon and Rust
+  # are .prototools', installed by the plugin-openspec:proto:install task on
   # entering the shell and activated by enterShell. OpenSpec is the release
-  # pinned above, never the host's (tools-at-their-pinned-versions).
+  # nix/openspec.nix pins, never the host's (tools-at-their-pinned-versions).
   packages = [
     pkgs.git
     proto
@@ -104,6 +105,11 @@ in
     statix
     # The root's commits (check-commits.sh) and the commit-msg hook.
     convco
+    # The root's licenses (check-licenses.sh).
+    cargoDeny
+    # check-openspec's format and lint (check-openspec/moon.yml).
+    shfmt
+    shellcheck
   ];
 
   # moon's task archives (.moon/cache/outputs) are a link into the git common
@@ -131,16 +137,24 @@ in
   '';
 
   # The versions .prototools lists, installed on entering the shell, before
-  # enterShell activates them. A task, not part of enterShell: the script
+  # enterShell activates them and before treefmt formats with their rustfmt.
+  # Rust is rustup's first, with the profile and components that
+  # rust-toolchain.toml names: proto makes the toolchain's folder before its
+  # Rust plugin lists the toolchains, and would find an empty one there and
+  # install nothing. A task, not part of enterShell: the script
   # `devenv print-dev-env` prints holds enterShell and none of the tasks, so
   # a check run sourcing it never installs.
   tasks."plugin-openspec:proto:install" = {
     exec = ''
       cd "$(${lib.getExe pkgs.git} rev-parse --show-toplevel)"
+      ${pkgs.rustup}/bin/rustup toolchain install
       ${protoHome}
       ${proto}/bin/proto install --config-mode upwards
     '';
-    before = [ "devenv:enterShell" ];
+    before = [
+      "devenv:enterShell"
+      "devenv:treefmt:run"
+    ];
   };
 
   treefmt.enable = true;
@@ -149,6 +163,7 @@ in
     # The tree is found from where treefmt runs, by this file, rather than
     # devenv's evaluated root written into the wrapper.
     projectRootFile = "devenv.nix";
+    programs.rustfmt.package = rustfmt;
   };
 
   # The floor under every commit, installed into the common hooks directory

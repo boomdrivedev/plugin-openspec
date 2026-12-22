@@ -17,6 +17,7 @@ fileGroups:
     - '!/**/.moon/cache/**'
     - '!/result'
     - '!/result/**'
+    - '!/target/**'
     - '!/**/.DS_Store'
 
 tasks:
@@ -50,11 +51,11 @@ tasks:
     tags: [check-fast, check-static]
     options: {cache: false, runFromWorkspaceRoot: true}
   # The license of each dependency that the tree resolves
-  # (a-tools-dependencies-leave-its-license-free): it resolves none yet, so
-  # each package manager's manifest or lockfile fails it, named, until the
-  # change that brings one reads its licenses here (check-licenses.sh). It
-  # reads the name of every file of the tree, so its inputs are the tree's
-  # files.
+  # (a-tools-dependencies-leave-its-license-free): each crate's, by
+  # cargo-deny against the list deny.toml holds. The manifest or lockfile
+  # of any other package manager fails it, named, until the change that
+  # brings one reads its licenses here (check-licenses.sh). It reads the
+  # name of every file of the tree, so its inputs are the tree's files.
   licenses:
     command: 'sh check-licenses.sh'
     inputs: ['@group(tree)']

@@ -1,0 +1,49 @@
+$schema: 'https://moonrepo.dev/schemas/project.json'
+
+# read-change, the program that flume's change reader runs
+# (flume/change-reader.toml).
+language: 'rust'
+
+fileGroups:
+  # What each task builds or reads.
+  crate:
+    - 'src/**/*'
+    - 'tests/**/*'
+    - 'Cargo.toml'
+    - '/Cargo.toml'
+    - '/Cargo.lock'
+    - '/rust-toolchain.toml'
+    - '/.prototools'
+
+# Each check is one task, by the toolchain that .prototools pins.
+tasks:
+  format:
+    command: 'cargo fmt -p read-change --check'
+    inputs: ['@group(crate)']
+    tags: [check-fast, check-static]
+    options: {runFromWorkspaceRoot: true}
+  lint:
+    command: 'cargo clippy --locked -p read-change --all-targets -- -D warnings'
+    inputs: ['@group(crate)']
+    tags: [check-fast, check-static]
+    options: {runFromWorkspaceRoot: true}
+  typecheck:
+    command: 'cargo check --locked -p read-change --all-targets'
+    inputs: ['@group(crate)']
+    tags: [check-fast, check-static]
+    options: {runFromWorkspaceRoot: true}
+  # Every case that needs no openspec, in process. Each test task is a
+  # script, which takes no argument after `--`, so a replay of it stands
+  # for its whole suite.
+  test:
+    script: 'cargo test --locked -p read-change --lib'
+    inputs: ['@group(crate)']
+    tags: [check-fast]
+    options: {runFromWorkspaceRoot: true}
+  # The program itself, run as flume/change-reader.toml declares it, with
+  # the openspec that nix/openspec.nix pins.
+  end-to-end:
+    script: 'cargo test --locked -p read-change --test end_to_end'
+    inputs: ['@group(crate)', '/flume/change-reader.toml', '/nix/openspec.nix', '/devenv.nix', '/devenv.lock']
+    tags: [check-e2e]
+    options: {runFromWorkspaceRoot: true}

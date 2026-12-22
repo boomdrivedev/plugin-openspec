@@ -1,0 +1,27 @@
+$schema: 'https://moonrepo.dev/schemas/project.json'
+
+# The flake: flake.nix, flake.lock and this folder. root:format lays out
+# its Nix.
+language: 'nix'
+
+tasks:
+  lint:
+    script: 'statix check flake.nix && statix check nix'
+    inputs: ['/flake.nix', '**/*.nix', '/devenv.nix', '/devenv.lock']
+    tags: [check-fast, check-static]
+    options: {runFromWorkspaceRoot: true}
+  # It evaluates the flake for each system and builds nothing.
+  typecheck:
+    command: 'sh nix/check.sh'
+    inputs: ['/flake.nix', '/flake.lock', '**/*', '/check-openspec/check-openspec.sh', '/devenv.lock']
+    tags: [check-fast, check-static]
+    options: {runFromWorkspaceRoot: true}
+  # The package, and the package run inside a Nix build. The nix daemon
+  # builds both and keeps them, so moon caches none of it. In no layer:
+  # the gate requires it by name.
+  build:
+    script: |
+      system=$(nix-instantiate --eval --raw --expr builtins.currentSystem) &&
+        nix --extra-experimental-features 'nix-command flakes' build --no-link --print-build-logs .#default ".#checks.$system.check-openspec"
+    inputs: ['/flake.nix', '/flake.lock', '**/*.nix', '/check-openspec/check-openspec.sh']
+    options: {cache: false, runFromWorkspaceRoot: true}

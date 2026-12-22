@@ -1,0 +1,93 @@
+---
+source: read-change/src/tests.rs
+expression: answers
+---
+# in no folder
+{
+  "exists": false,
+  "planned": false,
+  "archived": false,
+  "groups": [],
+  "tasks": []
+}
+
+# archived twice, the newest read
+{
+  "exists": false,
+  "planned": true,
+  "archived": true,
+  "groups": [
+    {
+      "number": "1",
+      "title": "New"
+    }
+  ],
+  "tasks": [
+    {
+      "text": "new",
+      "complete": true,
+      "group": 0
+    }
+  ]
+}
+
+# archived under its own date
+{
+  "exists": false,
+  "planned": true,
+  "archived": true,
+  "groups": [
+    {}
+  ],
+  "tasks": [
+    {
+      "text": "a",
+      "complete": true,
+      "group": 0
+    }
+  ]
+}
+
+# archived under a schema that tracks other files
+{
+  "exists": false,
+  "planned": true,
+  "archived": true,
+  "groups": [
+    {
+      "number": "1",
+      "title": "A"
+    },
+    {},
+    {
+      "number": "1",
+      "title": "B"
+    }
+  ],
+  "tasks": [
+    {
+      "text": "a",
+      "complete": true,
+      "group": 0
+    },
+    {
+      "text": "loose",
+      "complete": false,
+      "group": 1
+    },
+    {
+      "text": "b",
+      "complete": true,
+      "group": 2
+    }
+  ]
+}
+
+# a store named by a tree that plans for itself
+{
+  "exists": false,
+  "planned": false,
+  "archived": false,
+  "groups": [],
+  "tasks": []
+}

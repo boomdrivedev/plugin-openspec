@@ -7,4 +7,5 @@ devenv.local.nix
 .pre-commit-config.yaml
 .moon/cache/
 /result
+/target/
 .DS_Store
