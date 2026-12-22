@@ -41,7 +41,7 @@ const TASKS: &str = "\
 ";
 
 /// OpenSpec's own schema's documents, with the planning complete.
-fn planned<'a>(folder: &'a [String; 4]) -> Vec<(&'a str, &'a str)> {
+fn planned(folder: &[String; 4]) -> Vec<(&str, &str)> {
     let [proposal, design, spec, tasks] = folder;
     vec![
         (proposal, "## Why\n\nA parser.\n"),

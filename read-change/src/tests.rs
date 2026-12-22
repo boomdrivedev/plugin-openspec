@@ -4,8 +4,12 @@
 use super::*;
 use tempfile::TempDir;
 
-/// A tree that holds `files`, a path that ends in `/` being a folder.
-fn tree(files: &[(&str, &str)]) -> TempDir {
+/// The files of a tree, each a path and its text. A path that ends in `/`
+/// is a folder.
+type Files<'a> = &'a [(&'a str, &'a str)];
+
+/// A tree that holds `files`.
+fn tree(files: Files) -> TempDir {
     let tree = TempDir::new().unwrap();
     for (path, text) in files {
         let path = tree.path().join(path);
@@ -20,7 +24,7 @@ fn tree(files: &[(&str, &str)]) -> TempDir {
 }
 
 /// The answer for `name` in the tree of `files`, asking no `openspec`.
-fn answer(files: &[(&str, &str)], name: &str) -> String {
+fn answer(files: Files, name: &str) -> String {
     let tree = tree(files);
     match read(tree.path(), name, &|_| panic!("openspec was asked")) {
         Ok(facts) => serde_json::to_string_pretty(&facts).unwrap(),
@@ -30,8 +34,9 @@ fn answer(files: &[(&str, &str)], name: &str) -> String {
     }
 }
 
-/// Each case's answer, under the case's name.
-fn table(cases: &[(&str, &str, &[(&str, &str)])]) -> String {
+/// Each case's answer, under the case's name. A case is its name, the
+/// change's and the tree's files.
+fn table(cases: &[(&str, &str, Files)]) -> String {
     cases
         .iter()
         .map(|(case, name, files)| format!("# {case}\n{}\n", answer(files, name)))
