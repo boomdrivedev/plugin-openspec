@@ -1,0 +1,28 @@
+{
+  "schema": "sluice/submission@1",
+  "id": 5,
+  "branch": "main",
+  "head": "fa8844f137233e7c5040718c55e52114a28f95af",
+  "from": {
+    "agent": "bolt/plugin-openspec-gives-openspecs-reader-checks-and-skills",
+    "worktree": "pull/1",
+    "head": "bolt/plugin-openspec-gives-openspecs-reader-checks-and-skills"
+  },
+  "submitted": "2026-12-22T09:53:20Z",
+  "after": [],
+  "priority": 0,
+  "attempt": 1,
+  "state": "landed",
+  "tested": {
+    "combination": "11f28946ad097677d9391d1d2769a49bb58c9f72",
+    "on": "fd385c14f5944db24f8233184ca7035ed4042ea8",
+    "submissions": [
+      5
+    ]
+  },
+  "result": "passed",
+  "landed_as": "67941c3c82d5cee0d72597ffac22249d94eef2c3",
+  "subject": "bolt/plugin-openspec-gives-openspecs-reader-checks-and-skills",
+  "under_test_ms": 213000,
+  "span": "00-2b6c642839ef9d6580087ce19b559c3c-9bde4dc9d1711718-01"
+}

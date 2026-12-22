@@ -1,0 +1,28 @@
+{
+  "schema": "sluice/submission@1",
+  "id": 7,
+  "branch": "main",
+  "head": "f8defe92d6a5d8f8285c757e9fb72b01f414ca98",
+  "from": {
+    "agent": "bolt/plugin-openspec-publishes-each-version",
+    "worktree": "pull/2",
+    "head": "bolt/plugin-openspec-publishes-each-version"
+  },
+  "submitted": "2026-12-22T15:39:52Z",
+  "after": [],
+  "priority": 0,
+  "attempt": 1,
+  "state": "landed",
+  "tested": {
+    "combination": "613ff1a4b34bd3538a5cae0c3dde9e83ec12cbce",
+    "on": "67941c3c82d5cee0d72597ffac22249d94eef2c3",
+    "submissions": [
+      7
+    ]
+  },
+  "result": "passed",
+  "landed_as": "08811af81e77344b3cdb048d20b87f88883f6a35",
+  "subject": "bolt/plugin-openspec-publishes-each-version",
+  "under_test_ms": 84000,
+  "span": "00-7f8986d8366820915af4647b149b60bb-e18107d9b60fd2a9-01"
+}
