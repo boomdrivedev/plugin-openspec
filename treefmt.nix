@@ -16,8 +16,6 @@ _: {
       "*.lock"
       # Lists in gitignore syntax.
       ".gitignore"
-      # Empty markers that keep the plugin's empty folders in the tree.
-      "**/.gitkeep"
       # A test's answers, kept byte for byte as insta writes them.
       "*.snap"
       # Build outputs and caches.

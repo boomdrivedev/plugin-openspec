@@ -41,9 +41,9 @@ tasks:
     tags: [check-fast]
     options: {runFromWorkspaceRoot: true}
   # The program itself, run as flume/change-reader.toml declares it, with
-  # the openspec that devenv.nix pins.
+  # the openspec that nix/openspec.nix pins.
   end-to-end:
     script: 'cargo test --locked -p read-change --test end_to_end'
-    inputs: ['@group(crate)', '/flume/change-reader.toml', '/devenv.nix', '/devenv.lock']
+    inputs: ['@group(crate)', '/flume/change-reader.toml', '/nix/openspec.nix', '/devenv.nix', '/devenv.lock']
     tags: [check-e2e]
     options: {runFromWorkspaceRoot: true}
