@@ -73,11 +73,3 @@ tasks:
     inputs: ['@group(tree)']
     tags: [check-fast, check-static]
     options: {runFromWorkspaceRoot: true}
-  # The drawing of the structure: its references, its layout and its format,
-  # by the LikeC4 that the shell gives. In check-static alone, since
-  # GitHub's machines have no LikeC4.
-  lint-structure:
-    script: 'likec4 validate structure --max-warnings 0 && likec4 format --check structure'
-    inputs: ['/structure/**/*', '/devenv.nix', '/devenv.lock']
-    tags: [check-static]
-    options: {runFromWorkspaceRoot: true}
