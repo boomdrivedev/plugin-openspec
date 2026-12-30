@@ -73,3 +73,10 @@ tasks:
     inputs: ['@group(tree)']
     tags: [check-fast, check-static]
     options: {runFromWorkspaceRoot: true}
+  # The drawing of the structure: its references, its layout and its format, by the
+  # command that boomdrive's import gives (devenv.nix).
+  lint-structure:
+    script: 'check-structure'
+    inputs: ['/structure/**/*', '/devenv.nix', '/devenv.lock']
+    tags: [check-static]
+    options: {runFromWorkspaceRoot: true}
