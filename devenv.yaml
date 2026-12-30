@@ -13,5 +13,5 @@ inputs:
         follows: nixpkgs
   # The drawing's shared part, and LikeC4 with its viewer.
   boomdrive:
-    url: github:boomdrivedev/boomdrive/6d7b63177c1cd181f57fc34b15ac670f33e0b374
+    url: github:boomdrivedev/boomdrive/a7a71341e9fd111e46bd37d0d86bc07398d6d4e2
     flake: false
