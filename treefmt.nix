@@ -18,6 +18,10 @@ _: {
       ".gitignore"
       # A test's answers, kept byte for byte as insta writes them.
       "*.snap"
+      # The drawing of the structure, in LikeC4: root:lint-structure checks
+      # its format with LikeC4's own formatter, and reads its settings.
+      "*.c4"
+      "structure/likec4.config.json"
       # Build outputs and caches.
       "target/**"
       ".devenv/**"

@@ -47,6 +47,11 @@ This repository pins `openspec` for its own checks in the same way.
 Where this repository and Boom disagree, Boom wins. plugin-openspec's
 own work comes through Flume.
 
+## Structure
+
+The drawing of the structure, in C4, is `structure/`: this repository's part is `structure/plugin-openspec.c4`.
+A box or an arrow changes in the commit that changes its code, and `root:lint-structure` checks the drawing.
+
 ## The family
 
 **The family.** This plugin works with the tools of the Boomdrive
@@ -94,8 +99,8 @@ affects.
 
 | tag | what | who requires it |
 |---|---|---|
-| `check-static` | the root's format (treefmt, each formatter `treefmt.nix` configures, shellcheck among them), lint (statix over the tree's Nix), commits (each commit since the newest version tag is a Conventional Commit, by git-cliff under `cliff.toml`) and licenses (the license of each dependency the tree resolves, each crate's by cargo-deny under `deny.toml`), and each program's format, lint and typecheck | main and `bolt/*` |
-| `check-fast` | the same tasks, and each program's tests that start no process | no gate |
+| `check-static` | the root's format (treefmt, each formatter `treefmt.nix` configures, shellcheck among them), lint (statix over the tree's Nix), commits (each commit since the newest version tag is a Conventional Commit, by git-cliff under `cliff.toml`), licenses (the license of each dependency the tree resolves, each crate's by cargo-deny under `deny.toml`) and drawing (LikeC4, `root:lint-structure`), and each program's format, lint and typecheck | main and `bolt/*` |
+| `check-fast` | the same tasks but the drawing's, and each program's tests that start no process | no gate |
 | `check-e2e` | each program run as its part declares it, with the pinned `openspec`: `check-openspec:test` holds `check-openspec`'s cases | main and `bolt/*`, `check-openspec:test` alone |
 | none | `nix:build`: the flake's package, run once inside a Nix build | main and `bolt/*` |
 

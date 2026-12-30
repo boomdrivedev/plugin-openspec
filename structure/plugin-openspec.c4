@@ -1,0 +1,35 @@
+// Inside the OpenSpec plugin: two programs and the skills. It keeps no store: what
+// each part reads is the openspec/ folder of the repository that takes it, and each
+// runs the openspec that repository pins. A box names the paths of its code.
+model {
+  extend boomdrive.plugin-openspec {
+    read-change = container 'read-change' {
+      description 'Prints the facts of one change'
+      metadata {
+        paths ['read-change/**', 'flume/change-reader.toml']
+      }
+    }
+    check-openspec = container 'check-openspec' {
+      description 'Checks specs and open changes'
+      metadata {
+        paths ['check-openspec/**', 'nix/check-openspec.nix']
+      }
+    }
+    skills = container 'Skills' {
+      description 'Tell an agent how to work on a change'
+      metadata {
+        paths ['skills/**']
+      }
+    }
+  }
+  // From what has no code.
+  claude -[calls]-> boomdrive.plugin-openspec.skills 'follows'
+}
+
+views {
+  view plugin-openspec of boomdrive.plugin-openspec {
+    title 'Inside the OpenSpec plugin'
+    include *, -> boomdrive.plugin-openspec ->
+    autoLayout LeftRight 90 50
+  }
+}

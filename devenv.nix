@@ -2,6 +2,7 @@
   pkgs,
   lib,
   config,
+  inputs,
   ...
 }:
 
@@ -101,6 +102,10 @@ let
   };
 in
 {
+  # LikeC4, its viewer and the drawing's shared part, which the drawing in
+  # structure/ takes.
+  imports = [ "${inputs.boomdrive}/nix/devenv/structure.nix" ];
+
   # The system tools are this file's, pinned by devenv.lock; moon and Rust
   # are .prototools', installed by the plugin-openspec:proto:install task on
   # entering the shell and activated by enterShell. OpenSpec is the release
